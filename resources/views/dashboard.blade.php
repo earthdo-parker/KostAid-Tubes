@@ -19,6 +19,14 @@
         </div>
     </div>
 
+    <!-- Tombol Darurat AidSOS (Anggota 2) -->
+<div class="col-12">
+    <div class="card shadow-sm border-danger text-center p-4">
+        @include('components.aidsos')
+    </div>
+</div>
+
+
     <!-- Menu ke Fitur-Fitur Tim -->
     <div class="col-md-4">
         <div class="card shadow-sm h-100">
