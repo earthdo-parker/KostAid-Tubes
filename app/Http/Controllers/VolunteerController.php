@@ -18,12 +18,15 @@ class VolunteerController extends Controller
         return view('volunteer.dashboard', compact('user', 'signals'));
     }
 
-    public function toggleAvailability()
-    {
-        $user = Auth::user();
-        $user->update(['is_available' => !$user->is_available]);
-        return back()->with('status', 'Status ketersediaan diperbarui.');
-    }
+    public function toggle()
+{
+    $user = auth()->user();
+    $user->is_available = !$user->is_available;
+    $user->save();
+
+    $statusText = $user->is_available ? 'ON (Siap Membantu)' : 'OFF (Tidak Aktif)';
+    return back()->with('success', 'Status ketersediaan diperbarui menjadi: ' . $statusText);
+}
 
     public function accept(EmergencySignal $signal)
     {
