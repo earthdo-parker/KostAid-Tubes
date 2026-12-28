@@ -30,4 +30,9 @@ class User extends Authenticatable
             'is_available' => 'boolean',
         ];
     }
+    protected $fillable = [
+    'name', 'email', 'password', 'role',
+    'blood_type', 'bpjs_number', 'medical_history',
+    'emergency_contact_phone', 'is_available',
+];
 }
