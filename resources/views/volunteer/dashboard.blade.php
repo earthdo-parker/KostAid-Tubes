@@ -13,8 +13,8 @@
 
         <form action="{{ route('volunteer.toggle') }}" method="POST">
             @csrf
-            <button type="submit" class="btn btn-sm px-3 {{ $user->is_available ? 'btn-success' : 'btn-secondary' }}">
-                Status: {{ $user->is_available ? 'ON (Siap Bantu)' : 'OFF' }}
+            <button type="submit" class="btn btn-sm px-3 {{ $volunteer->is_available ? 'btn-success' : 'btn-secondary' }}">
+                Status: {{ $volunteer->is_available ? 'ON (Siap Bantu)' : 'OFF' }}
             </button>
         </form>
     </div>
@@ -25,8 +25,8 @@
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
                     <div class="text-muted small">Status Kamu Saat Ini</div>
-                    <h5 class="fw-bold mb-0 {{ $user->is_available ? 'text-success' : 'text-secondary' }}">
-                        {{ $user->is_available ? 'Siap Menerima Panggilan' : 'Sedang Offline' }}
+                    <h5 class="fw-bold mb-0 {{ $volunteer->is_available ? 'text-success' : 'text-secondary' }}">
+                        {{ $volunteer->is_available ? 'Siap Menerima Panggilan' : 'Sedang Offline' }}
                     </h5>
                 </div>
             </div>
@@ -35,7 +35,7 @@
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
                     <div class="text-muted small">Sinyal Darurat Aktif</div>
-                    <h5 class="fw-bold text-danger mb-0">{{ $signals->count() }} Panggilan</h5>
+                    <h5 class="fw-bold text-danger mb-0">{{ $incomingSOS->count() }} Panggilan</h5>
                 </div>
             </div>
         </div>
@@ -52,7 +52,7 @@
     <!-- Daftar Sinyal Darurat -->
     <h6 class="fw-bold text-danger mb-3">Daftar Sinyal Darurat Aktif</h6>
 
-    @forelse($signals as $signal)
+    @forelse($incomingSOS as $signal)
         <div class="card mb-3 border-danger shadow-sm">
             <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <div>

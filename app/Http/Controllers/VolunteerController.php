@@ -15,16 +15,16 @@ class VolunteerController extends Controller
             ->latest()
             ->get();
 
-        return view('dashboard.volunteer', compact('volunteer', 'incomingSOS'));
+        return view('volunteer.dashboard', compact('volunteer', 'incomingSOS'));
     }
 
     // Tombol ON / OFF Bersedia Volunteer
     public function toggleAvailability()
     {
-        $user = Auth::user();
-        $user->update(['is_available' => !$user->is_available]);
+        $volunteer = Auth::user();
+        $volunteer->update(['is_available' => !$volunteer->is_available]);
 
-        $status = $user->is_available ? 'ON (Siap Membantu)' : 'OFF (Tidak Bersedia)';
+        $status = $volunteer->is_available ? 'ON (Siap Membantu)' : 'OFF (Tidak Bersedia)';
         return back()->with('popoff', "Status Volunteer diubah menjadi: {$status}");
     }
 
