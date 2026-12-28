@@ -9,31 +9,40 @@ class VolunteerController extends Controller
 {
     public function index()
     {
-        $user = Auth::user();
-        $signals = EmergencySignal::with('user')
-            ->where('status', 'active')
+        $volunteer = Auth::user();
+        $incomingSOS = EmergencySignal::with('user')
+            ->whereIn('status', ['active', 'accepted'])
             ->latest()
             ->get();
 
-        return view('volunteer.dashboard', compact('user', 'signals'));
+        return view('dashboard.volunteer', compact('volunteer', 'incomingSOS'));
     }
 
-    public function toggle()
-{
-    $user = auth()->user();
-    $user->is_available = !$user->is_available;
-    $user->save();
-
-    $statusText = $user->is_available ? 'ON (Siap Membantu)' : 'OFF (Tidak Aktif)';
-    return back()->with('success', 'Status ketersediaan diperbarui menjadi: ' . $statusText);
-}
-
-    public function accept(EmergencySignal $signal)
+    // Tombol ON / OFF Bersedia Volunteer
+    public function toggleAvailability()
     {
-        $signal->update([
+        $user = Auth::user();
+        $user->update(['is_available' => !$user->is_available]);
+
+        $status = $user->is_available ? 'ON (Siap Membantu)' : 'OFF (Tidak Bersedia)';
+        return back()->with('popoff', "Status Volunteer diubah menjadi: {$status}");
+    }
+
+    public function acceptSOS($id)
+    {
+        $sos = EmergencySignal::findOrFail($id);
+        $sos->update([
             'volunteer_id' => Auth::id(),
             'status' => 'accepted',
         ]);
-        return back()->with('status', 'Kamu menerima panggilan darurat ini!');
+
+        return back()->with('popoff', 'Kamu menerima sinyal AidSOS! Segera menuju lokasi kos korban.');
+    }
+
+    public function declineSOS($id)
+    {
+        $sos = EmergencySignal::findOrFail($id);
+        $sos->update(['volunteer_id' => null]);
+        return back()->with('popoff', 'Sinyal AidSOS dialihkan ke volunteer terdekat lainnya.');
     }
 }
