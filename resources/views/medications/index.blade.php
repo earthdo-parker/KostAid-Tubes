@@ -1,53 +1,75 @@
 @extends('layouts.app')
 
 @section('content')
-<h4 class="fw-bold mb-3">QuickAid & Reminder Obat</h4>
-
-<div class="card shadow-sm mb-4">
-    <div class="card-body">
-        <form action="{{ route('medications.store') }}" method="POST" enctype="multipart/form-data">
-            @csrf
-            <div class="row g-2">
-                <div class="col-md-4">
-                    <input type="text" name="medicine_name" class="form-control" placeholder="Nama Obat" required>
-                </div>
-                <div class="col-md-2">
-                    <input type="time" name="schedule_time" class="form-control" required>
-                </div>
-                <div class="col-md-3">
-                    <input type="date" name="expired_date" class="form-control" title="Tanggal Kedaluwarsa">
-                </div>
-                <div class="col-md-3">
-                    <input type="file" name="prescription_image" class="form-control" accept="image/*">
-                </div>
-            </div>
-            <button type="submit" class="btn btn-danger mt-3">Tambah Pengingat</button>
-        </form>
+<div class="mt-4">
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <a href="{{ route('dashboard') }}" class="btn btn-outline-secondary btn-sm">
+            ← Kembali
+        </a>
+        <h4 class="fw-bold mb-0">QuickAid & Reminder Obat</h4>
     </div>
-</div>
 
-<div class="list-group shadow-sm">
-    @forelse($reminders as $item)
-        <div class="list-group-item d-flex justify-content-between align-items-center">
-            <div>
-                <h6 class="fw-bold mb-0">{{ $item->medicine_name }} — {{ $item->schedule_time }}</h6>
-                <small class="text-muted">Exp: {{ $item->expired_date ?? '-' }}</small>
-                @if($item->prescription_image)
-                    <div><a href="{{ asset('storage/' . $item->prescription_image) }}" target="_blank" class="small">Lihat Foto Resep</a></div>
-                @endif
-            </div>
-            @if(!$item->is_taken)
-                <form action="{{ route('medications.taken', $item->id) }}" method="POST">
-                    @csrf
-                    @method('PATCH')
-                    <button type="submit" class="btn btn-sm btn-success">Sudah Diminum</button>
-                </form>
-            @else
-                <span class="badge bg-success">Selesai</span>
-            @endif
+    <!-- Form Tambah Obat dengan Label yang Jelas -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <h6 class="fw-bold mb-3">Tambah Jadwal Obat Baru</h6>
+            <form action="{{ route('medications.store') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-3">
+                        <label class="form-label small fw-semibold">Nama Obat</label>
+                        <input type="text" name="medicine_name" class="form-control" placeholder="Contoh: Paracetamol" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label small fw-semibold">Jam Minum</label>
+                        <input type="time" name="schedule_time" class="form-control" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small fw-semibold">Tanggal Expired Obat</label>
+                        <input type="date" name="expiry_date" class="form-control">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label small fw-semibold">Foto Resep/Obat</label>
+                        <input type="file" name="prescription_photo" class="form-control">
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">Simpan</button>
+                    </div>
+                </div>
+            </form>
         </div>
-    @empty
-        <div class="list-group-item text-muted">Belum ada jadwal obat.</div>
-    @endforelse
+    </div>
+
+    <!-- Daftar Obat -->
+    <div class="card shadow-sm border-0">
+        <div class="list-group list-group-flush">
+            @forelse($medications as $med)
+                <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+                    <div>
+                        <h6 class="fw-bold mb-1">{{ $med->medicine_name }} — {{ $med->schedule_time }}</h6>
+                        <small class="text-muted">Expired Obat: {{ $med->expiry_date ?? '-' }}</small>
+                    </div>
+
+                    @if($med->is_taken ?? false)
+                        <!-- Warna HIJAU hanya untuk yang sudah ditandai Selesai -->
+                        <span class="badge bg-success px-3 py-2">Selesai</span>
+                    @else
+                        <!-- Warna BIRU (bukan hijau) agar user tahu tombol ini belum dipencet -->
+                        <form action="{{ route('medications.taken', $med->id) }}" method="POST">
+                            @csrf
+                            @method('PATCH')
+                            <button type="submit" class="btn btn-outline-primary btn-sm">
+                                Tandai Sudah Diminum
+                            </button>
+                        </form>
+                    @endif
+                </div>
+            @empty
+                <div class="list-group-item text-muted text-center py-4">
+                    Belum ada jadwal obat yang ditambahkan.
+                </div>
+            @endforelse
+        </div>
+    </div>
 </div>
 @endsection

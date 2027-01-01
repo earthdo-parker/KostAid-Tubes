@@ -19,6 +19,13 @@
         </div>
     </div>
 
+    <!-- Tombol Darurat AidSOS (Anggota 2) -->
+    <div class="col-12">
+        <div class="card shadow-sm border-danger text-center p-4">
+            @include('components.aidsos')
+        </div>
+    </div>
+
     <!-- Menu ke Fitur-Fitur Tim -->
     <div class="col-md-4">
         <div class="card shadow-sm h-100">
@@ -35,10 +42,20 @@
             <div class="card-body">
                 <h5 class="fw-bold text-success">AidNow (Kontak Darurat)</h5>
                 <p class="small text-muted">Kirim pesan WA darurat otomatis via Fonnte ke kontak terdaftar.</p>
-                <form action="{{ route('aidnow.wa') }}" method="POST">
+                <form action="{{ route('aidnow.wa') }}" method="POST" class="mb-2">
                     @csrf
-                    <button type="submit" class="btn btn-success w-100">Kirim WA Darurat</button>
+                    <button type="submit" class="btn btn-success w-100">Kirim WA Otomatis (Fonnte)</button>
                 </form>
+                @if(Auth::user()->emergency_contact_phone)
+                    @php
+                        $nomor = preg_replace('/[^0-9]/', '', Auth::user()->emergency_contact_phone);
+                        $nomor = preg_replace('/^0/', '62', $nomor);
+                    @endphp
+                    <a href="https://wa.me/{{ $nomor }}?text={{ urlencode('DARURAT! Saya ' . Auth::user()->name . ' membutuhkan bantuan segera di lokasi saya.') }}"
+                       target="_blank" class="btn btn-outline-success btn-sm w-100">
+                        Buka Chat WhatsApp Langsung
+                    </a>
+                @endif
             </div>
         </div>
     </div>

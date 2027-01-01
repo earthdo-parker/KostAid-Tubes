@@ -1,5 +1,8 @@
 <?php
 
+Route::get('/', fn () => redirect()->route('login'));
+
+
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SosController;
@@ -8,7 +11,7 @@ use App\Http\Controllers\AidNowController;
 use App\Http\Controllers\MedicationController;
 use App\Http\Controllers\ProfileController;
 
-Route::get('/', fn () => redirect()->route('login'));
+
 
 // Anggota 1: Auth
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

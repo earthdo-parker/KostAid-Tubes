@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -16,24 +15,30 @@ class AuthController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users',
-            'password' => 'required|min:6',
+            'email' => 'required|string|email|max:255|unique:users',
+            'password' => 'required|string|min:8',
             'role' => 'required|in:user,volunteer',
-            'phone' => 'required',
-            'emergency_contact_phone' => 'required',
-            'blood_type' => 'nullable',
-            'medical_history' => 'nullable',
-            'bpjs_number' => 'nullable',
+            'phone' => 'required|string|max:20',
+            'emergency_contact_phone' => 'required|string|max:20',
+            'blood_type' => 'nullable|string|max:3',
+            'medical_history' => 'nullable|string',
+            'bpjs_number' => 'nullable|string|max:20',
             'avatar' => 'nullable|image|max:2048',
         ]);
+
+        $role = $data['role'];
+        unset($data['role'], $data['avatar']);
 
         if ($request->hasFile('avatar')) {
             $data['avatar_path'] = $request->file('avatar')->store('avatars', 'public');
         }
 
-        $data['password'] = Hash::make($data['password']);
-        $user = User::create($data);
+        $user = new User($data); // password di-hash otomatis oleh cast 'hashed'
+        $user->role = $role;     // aman karena sudah divalidasi
+        $user->save();
+
         Auth::login($user);
+        $request->session()->regenerate();
 
         return redirect()->route('dashboard');
     }
@@ -41,11 +46,15 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate(['email' => 'required|email', 'password' => 'required']);
+
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
             return redirect()->route('dashboard');
         }
-        return back()->withErrors(['email' => 'Email atau password salah.']);
+
+        return back()
+            ->withErrors(['email' => 'Email atau password salah.'])
+            ->onlyInput('email');
     }
 
     public function logout(Request $request)
@@ -53,6 +62,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect('/login');
     }
 }
