@@ -38,3 +38,4 @@ class VolunteerController extends Controller
     return back()->with('success', 'Panggilan darurat berhasil diterima! Segera menuju lokasi.');
 }
 }
+git add app/Http/Controllers/VolunteerController.php

@@ -55,8 +55,9 @@
                         <span class="badge bg-success px-3 py-2">Selesai</span>
                     @else
                         <!-- Warna BIRU (bukan hijau) agar user tahu tombol ini belum dipencet -->
-                        <form action="{{ route('medications.take', $med->id) }}" method="POST">
+                        <form action="{{ route('medications.taken', $med->id) }}" method="POST">
                             @csrf
+                            @method('PATCH')
                             <button type="submit" class="btn btn-outline-primary btn-sm">
                                 Tandai Sudah Diminum
                             </button>

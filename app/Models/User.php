@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password', 'is_available'])]
+#[Fillable(['name', 'email', 'password', 'is_available', 'role', 'phone', 'blood_type', 'medical_history', 'bpjs_number', 'emergency_contact_phone', 'avatar_path'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -30,4 +30,9 @@ class User extends Authenticatable
             'is_available' => 'boolean',
         ];
     }
+    protected $fillable = [
+    'name', 'email', 'password', 'role',
+    'blood_type', 'bpjs_number', 'medical_history',
+    'emergency_contact_phone', 'is_available',
+];
 }
