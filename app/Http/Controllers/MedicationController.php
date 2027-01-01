@@ -11,7 +11,7 @@ class MedicationController extends Controller
     public function index()
     {
         $reminders = MedicationReminder::where('user_id', Auth::id())->get();
-        return view('medications.index', compact('reminders'));
+        return view('medications.index', ['medications' => $reminders]);
     }
 
     public function store(Request $request)
