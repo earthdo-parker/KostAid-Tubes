@@ -28,12 +28,13 @@ class VolunteerController extends Controller
     return back()->with('success', 'Status ketersediaan diperbarui menjadi: ' . $statusText);
 }
 
-    public function accept(EmergencySignal $signal)
-    {
-        $signal->update([
-            'volunteer_id' => Auth::id(),
-            'status' => 'accepted',
-        ]);
-        return back()->with('status', 'Kamu menerima panggilan darurat ini!');
-    }
+    public function accept($id)
+{
+    $signal = EmergencySignal::findOrFail($id);
+    $signal->status = 'accepted';
+    $signal->volunteer_id = auth()->id(); // hapus baris ini jika kolom volunteer_id tidak ada di tabel emergency_signals
+    $signal->save();
+
+    return back()->with('success', 'Panggilan darurat berhasil diterima! Segera menuju lokasi.');
+}
 }
