@@ -19,6 +19,18 @@
         </div>
     </div>
 
+            <div class="d-flex align-items-center">
+                <a href="{{ route('profile.edit') }}" class="btn btn-outline-light btn-sm me-2">
+                    Settings
+                </a>
+                <!-- Di bawah/sebelah sini biasanya kode form Logout yang sudah ada -->
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn-danger btn-sm">Logout</button>
+                </form>
+            </div>
+
+
     <!-- Tombol Darurat AidSOS (Anggota 2) -->
     <div class="col-12">
         <div class="card shadow-sm border-danger text-center p-4">
