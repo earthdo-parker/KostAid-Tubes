@@ -6,6 +6,7 @@ use App\Http\Controllers\SosController;
 use App\Http\Controllers\VolunteerController;
 use App\Http\Controllers\AidNowController;
 use App\Http\Controllers\MedicationController;
+use App\Http\Controllers\ProfileController;
 
 Route::get('/', fn () => redirect()->route('login'));
 
@@ -35,4 +36,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/medications', [MedicationController::class, 'index'])->name('medications.index');
     Route::post('/medications', [MedicationController::class, 'store'])->name('medications.store');
     Route::patch('/medications/{reminder}/taken', [MedicationController::class, 'markTaken'])->name('medications.taken');
-});
+
+    // Anggota 6: Profile
+    Route::get('/settings', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::post('/settings', [ProfileController::class, 'update'])->name('profile.update');
+
+    });
