@@ -19,29 +19,19 @@
         </div>
     </div>
 
-    <!-- Tombol Darurat AidSOS (Anggota 2) -->
+    <!-- Tombol Darurat AidSOS -->
     <div class="col-12">
         <div class="card shadow-sm border-danger text-center p-4">
             @include('components.aidsos')
         </div>
     </div>
 
-    <!-- Menu ke Fitur-Fitur Tim -->
-    <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <h5 class="fw-bold text-danger">AidConnect (Volunteer)</h5>
-                <p class="small text-muted">Pantau dan terima sinyal darurat dari pengguna sekitar.</p>
-                <a href="{{ route('volunteer.index') }}" class="btn btn-outline-danger w-100">Buka Dashboard Volunteer</a>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <h5 class="fw-bold text-success">AidNow (Kontak Darurat)</h5>
-                <p class="small text-muted">Kirim pesan WA darurat langsung ke kontak terdaftar.</p>
+    <!-- AidNow (Kontak Darurat WhatsApp Langsung) -->
+    <div class="col-12">
+        <div class="card shadow-sm border-success">
+            <div class="card-body text-center p-4">
+                <h5 class="fw-bold text-success mb-2">AidNow (Kontak Darurat)</h5>
+                <p class="small text-muted mb-3">Kirim pesan WA darurat langsung ke kontak terdaftar.</p>
                 @php
                     $rawPhone = preg_replace('/[^0-9]/', '', Auth::user()->emergency_contact_phone ?? '');
                     if (str_starts_with($rawPhone, '0')) {
@@ -61,27 +51,18 @@
 
                 @if($noWa)
                     <a href="https://wa.me/{{ $noWa }}?text={{ $pesanWa }}"
-                       target="_blank" class="btn btn-success w-100">
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-success btn-lg px-4">
                         Buka Chat WhatsApp Langsung
                     </a>
                 @else
-                    <a href="{{ route('profile.edit') }}" class="btn btn-outline-warning w-100">
+                    <a href="{{ route('profile.edit') }}" class="btn btn-outline-warning btn-lg px-4">
                         Isi Nomor Kontak Darurat di Settings
                     </a>
                 @endif
             </div>
         </div>
     </div>
-
-    <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <h5 class="fw-bold text-primary">QuickAid & Reminder Obat</h5>
-                <p class="small text-muted">Kelola jadwal minum obat dan simpan foto resep.</p>
-                <a href="{{ route('medications.index') }}" class="btn btn-outline-primary w-100">Buka Reminder Obat</a>
-            </div>
-        </div>
-    </div>
 </div>
 @endsection
-
