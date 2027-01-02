@@ -31,8 +31,17 @@ class User extends Authenticatable
         ];
     }
     protected $fillable = [
-    'name', 'email', 'password', 'role',
-    'blood_type', 'bpjs_number', 'medical_history',
-    'emergency_contact_phone', 'is_available',
+    'name',
+    'email',
+    'password',
+    'role',
+    'phone',
+    'blood_type',
+    'allergies',
+    'medical_history',
+    'bpjs_number',
+    'emergency_contact_phone',
+    'is_available',
+    'avatar_path',
 ];
 }

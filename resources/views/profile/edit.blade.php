@@ -29,6 +29,12 @@
                 </div>
 
                 <div class="mb-3">
+                    <label class="form-label fw-semibold">Email</label>
+                    <input type="email" name="email" class="form-control"
+                           value="{{ old('email', $user->email) }}" required>
+                </div>
+
+                <div class="mb-3">
                     <label class="form-label fw-semibold">Golongan Darah</label>
                     <select name="blood_type" class="form-select">
                         <option value="">-- Pilih Golongan Darah --</option>
@@ -38,6 +44,18 @@
                             </option>
                         @endforeach
                     </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Alergi</label>
+                    <textarea name="allergies" class="form-control" rows="2"
+                              placeholder="Contoh: Alergi debu, seafood, penisilin (kosongkan jika tidak ada)">{{ old('allergies', $user->allergies) }}</textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Riwayat Penyakit</label>
+                    <textarea name="medical_history" class="form-control" rows="3"
+                              placeholder="Contoh: Asma, maag, hipertensi (kosongkan jika tidak ada)">{{ old('medical_history', $user->medical_history) }}</textarea>
                 </div>
 
                 <div class="mb-3">
