@@ -16,8 +16,7 @@
                             Gol. Darah: <strong>{{ Auth::user()->blood_type ?? '-' }}</strong>
                         </p>
                     </div>
-                </div>
-              
+                </div> 
             </div>
         </div>
     </div>
@@ -29,48 +28,32 @@
         </div>
     </div>
 
-    <!-- Menu ke Fitur-Fitur Tim -->
-    <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <h5 class="fw-bold text-danger">AidConnect (Volunteer)</h5>
-                <p class="small text-muted">Pantau dan terima sinyal darurat dari pengguna sekitar.</p>
-                <a href="{{ route('volunteer.index') }}" class="btn btn-outline-danger w-100">Buka Dashboard Volunteer</a>
-            </div>
-        </div>
-    </div>
+  <!-- Hanya menyisakan kartu AidNow (WA) di tengah bawah AidSOS -->
+<div class="col-md-6 mx-auto">
+    <div class="card shadow-sm border-success text-center">
+        <div class="card-body">
+            <h5 class="fw-bold text-success">AidNow (Kontak Darurat)</h5>
+            <p class="small text-muted">Kirim pesan WA darurat langsung ke kontak terdaftar.</p>
 
-    <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <h5 class="fw-bold text-success">AidNow (Kontak Darurat)</h5>
-                <p class="small text-muted">Kirim pesan WA darurat langsung ke kontak terdaftar.</p>
-                @if(Auth::user()->emergency_contact_phone)
-                    @php
-                        $nomor = preg_replace('/[^0-9]/', '', Auth::user()->emergency_contact_phone);
-                        $nomor = preg_replace('/^0/', '62', $nomor);
-                    @endphp
-                    <a href="https://wa.me/{{ $nomor }}?text={{ urlencode('DARURAT! Saya ' . Auth::user()->name . ' membutuhkan bantuan segera di lokasi saya.') }}"
-                       target="_blank" class="btn btn-success w-100">
-                        Buka Chat WhatsApp Langsung
-                    </a>
-                @else
-                    <a href="{{ route('profile.edit') }}" class="btn btn-outline-secondary btn-sm w-100">
-                        Tambahkan Nomor Darurat di Settings
-                    </a>
-                @endif
-            </div>
-        </div>
-    </div>
+            @php
+                $noWa = preg_replace('/[^0-9]/', '', Auth::user()->emergency_contact_phone ?? '');
+                $pesanWa = urlencode('DARURAT! Saya ' . Auth::user()->name . ' (Gol. Darah: ' . (Auth::user()->blood_type ?? '-') . ') membutuhkan bantuan segera.');
+            @endphp
 
-    <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <h5 class="fw-bold text-primary">QuickAid & Reminder Obat</h5>
-                <p class="small text-muted">Kelola jadwal minum obat dan simpan foto resep.</p>
-                <a href="{{ route('medications.index') }}" class="btn btn-outline-primary w-100">Buka Reminder Obat</a>
-            </div>
+            @if($noWa)
+                <a href="https://wa.me/{{ $noWa }}?text={{ $pesanWa }}"
+                   target="_blank" class="btn btn-success w-100">
+                    Buka Chat WhatsApp Langsung
+                </a>
+            @else
+                <a href="{{ route('profile.edit') }}" class="btn btn-outline-warning w-100">
+                    Isi Nomor Kontak Darurat di Settings
+                </a>
+            @endif
         </div>
     </div>
 </div>
+
+
+  
 @endsection
