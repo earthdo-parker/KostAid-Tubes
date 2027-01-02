@@ -11,8 +11,8 @@ class SosController extends Controller
     public function trigger(Request $request)
     {
         EmergencySignal::create([
-            'user_id' => Auth::id(),
-            'status' => 'active',
+            'user_id'      => Auth::id(),
+            'status'       => 'pending',
             'location_url' => $request->location_url ?? 'https://maps.google.com/?q=-7.3111,112.7289',
         ]);
 

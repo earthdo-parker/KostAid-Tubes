@@ -6,16 +6,22 @@
         <span class="fw-bold fs-4">TEKAN</span>
         <span class="fw-bold fs-3">AidSOS</span>
     </button>
-
 </form>
+
 <script>
     function playSiren() {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+
+        const ctx = new AudioCtx();
         const osc = ctx.createOscillator();
         osc.type = 'sawtooth';
         osc.frequency.setValueAtTime(800, ctx.currentTime);
         osc.connect(ctx.destination);
         osc.start();
-        setTimeout(() => osc.stop(), 3000);
+        setTimeout(() => {
+            osc.stop();
+            ctx.close();
+        }, 3000);
     }
 </script>
