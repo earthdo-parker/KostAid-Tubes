@@ -8,15 +8,12 @@ use Illuminate\Support\Facades\Auth;
 class VolunteerController extends Controller
 {
     public function index()
-    {
-        $user = Auth::user();
-        $signals = EmergencySignal::with('user')
-            ->where('status', 'active')
-            ->latest()
-            ->get();
+{
+    $volunteer = auth()->user();
+    $incomingSOS = EmergencySignal::where('status', 'pending')->get(); // sesuaikan dengan query yang sudah ada
 
-        return view('volunteer.dashboard', compact('user', 'signals'));
-    }
+    return view('volunteer.dashboard', compact('volunteer', 'incomingSOS'));
+}
 
     public function toggle()
 {
@@ -37,5 +34,16 @@ class VolunteerController extends Controller
 
     return back()->with('success', 'Panggilan darurat berhasil diterima! Segera menuju lokasi.');
 }
+
+    public function toggleAvailability()
+{
+    $user = auth()->user();
+    $user->is_available = ! $user->is_available;
+    $user->save();
+
+    $status = $user->is_available ? 'ON (Siap Bantu)' : 'OFF';
+    return back()->with('success', "Status ketersediaan berhasil diubah menjadi {$status}.");
+}
+
 }
 

@@ -17,15 +17,7 @@
                         </p>
                     </div>
                 </div>
-                <div class="d-flex align-items-center">
-                    <a href="{{ route('profile.edit') }}" class="btn btn-outline-secondary btn-sm me-2">
-                        Settings
-                    </a>
-                    <form action="{{ route('logout') }}" method="POST">
-                        @csrf
-                        <button type="submit" class="btn btn-danger btn-sm">Logout</button>
-                    </form>
-                </div>
+              
             </div>
         </div>
     </div>
