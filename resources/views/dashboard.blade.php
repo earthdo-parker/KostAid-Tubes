@@ -4,27 +4,16 @@
 <div class="row g-4">
     <div class="col-12">
         <div class="card shadow-sm">
-            <div class="card-body d-flex align-items-center justify-content-between gap-3">
-                <div class="d-flex align-items-center gap-3">
-                    @if(Auth::user()->avatar_path)
-                        <img src="{{ asset('storage/' . Auth::user()->avatar_path) }}" alt="Avatar" class="rounded-circle" width="60" height="60" style="object-fit: cover;">
-                    @endif
-                    <div>
-                        <h4 class="fw-bold mb-1">Selamat datang, {{ Auth::user()->name }}</h4>
-                        <p class="text-muted mb-0 small">
-                            Peran: <strong>{{ ucfirst(Auth::user()->role) }}</strong> |
-                            Gol. Darah: <strong>{{ Auth::user()->blood_type ?? '-' }}</strong>
-                        </p>
-                    </div>
-                </div>
-                <div class="d-flex align-items-center">
-                    <a href="{{ route('profile.edit') }}" class="btn btn-outline-secondary btn-sm me-2">
-                        Settings
-                    </a>
-                    <form action="{{ route('logout') }}" method="POST">
-                        @csrf
-                        <button type="submit" class="btn btn-danger btn-sm">Logout</button>
-                    </form>
+            <div class="card-body d-flex align-items-center gap-3">
+                @if(Auth::user()->avatar_path)
+                    <img src="{{ asset('storage/' . Auth::user()->avatar_path) }}" alt="Avatar" class="rounded-circle" width="60" height="60" style="object-fit: cover;">
+                @endif
+                <div>
+                    <h4 class="fw-bold mb-1">Selamat datang, {{ Auth::user()->name }}</h4>
+                    <p class="text-muted mb-0 small">
+                        Peran: <strong>{{ ucfirst(Auth::user()->role) }}</strong> |
+                        Gol. Darah: <strong>{{ Auth::user()->blood_type ?? '-' }}</strong>
+                    </p>
                 </div>
             </div>
         </div>
@@ -95,3 +84,4 @@
     </div>
 </div>
 @endsection
+
